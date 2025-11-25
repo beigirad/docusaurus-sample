@@ -35,37 +35,36 @@ const config: Config = {
     locales: ['en'],
   },
 
-  presets: [
-    [
-      'classic',
-      {
-        docs: {
-          sidebarPath: './sidebars.ts',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-        },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
-          // Useful options to enforce blogging best practices
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
-        theme: {
-          customCss: './src/css/custom.css',
-        },
-      } satisfies Preset.Options,
-    ],
+  plugins: [
+    ['@docusaurus/theme-classic', {
+      customCss: './src/css/custom.css',
+    }],
+    ['@docusaurus/plugin-content-blog', {
+      showReadingTime: true,
+      feedOptions: {
+        type: ['rss', 'atom'],
+        xslt: true,
+      },
+      // Please change this to your repo.
+      // Remove this to remove the "edit this page" links.
+      editUrl:
+        'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+      // Useful options to enforce blogging best practices
+      onInlineTags: 'warn',
+      onInlineAuthors: 'warn',
+      onUntruncatedBlogPosts: 'warn',
+    }],
+    ['@docusaurus/plugin-content-docs', {
+      sidebarPath: './sidebars.ts',
+      // Please change this to your repo.
+      // Remove this to remove the "edit this page" links.
+      editUrl:
+        'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+    }],
+    ['@docusaurus/plugin-content-pages', {}],
+    ['@docusaurus/plugin-sitemap', {}],
+    ['@docusaurus/plugin-debug', {}],
+    ['@docusaurus/plugin-svgr', {}]
   ],
 
   themeConfig: {
